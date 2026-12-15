@@ -66,14 +66,15 @@ const DEFAULT_FEEDS=[
  {name:'Downtown Sarasota · The Bay Park',video:'DW8EGjTf99g',page:'https://www.youtube.com/watch?v=DW8EGjTf99g'},
  {name:'Venice · Nokomis Intracoastal',video:'vKZK_tYUDy8',page:'https://www.youtube.com/watch?v=vKZK_tYUDy8'},
  {name:'Downtown Tampa · Riverfront',video:'QvNWCIOaB4Y',page:'https://www.youtube.com/watch?v=QvNWCIOaB4Y'},
- {name:'Clearwater Beach · Frenchy’s',video:'rxBBRLWF0mM',page:'https://www.youtube.com/watch?v=rxBBRLWF0mM'},
- {name:'Anna Maria Island · Holmes Beach',video:'_W0Gf1Le2qc',page:'https://www.youtube.com/watch?v=_W0Gf1Le2qc'}
+ {name:'Lido Beach · Suntide',ipcam:'66b38bb392b6b',page:'https://www.suntideislandbeachclub.com/'},
+ {name:'Lido Key · Limetree Beach',ipcam:'limetreebeachcam2',page:'https://www.limetree.com/live-cams/'}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let extra=[];try{extra=JSON.parse(localStorage.getItem('enCams')||'[]')}catch(e){}
 function src(f){const p='autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1';
  if(f.channel)return 'https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(f.channel)+'&'+p;
+ if(f.ipcam)return 'https://g1.ipcamlive.com/player/player.php?alias='+encodeURIComponent(f.ipcam)+'&autoplay=1&mute=1';
  if(f.video)return 'https://www.youtube.com/embed/'+encodeURIComponent(f.video)+'?'+p;return '';}
 function parse(u){try{const x=new URL(u);const v=x.searchParams.get('v');if(v)return{video:v};
  const m=x.pathname.match(/\/(?:live|embed|shorts)\/([\w-]{6,})/);if(m)return{video:m[1]};
