@@ -36,14 +36,14 @@ h2 em{font:400 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:
 .r3{display:grid;gap:12px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .r4{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .big{font:600 clamp(28px,2.6vw,42px)/1.1 var(--mono);color:#fff4d6}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.kv div{border-top:1px solid #6b5528;padding-top:6px}.kv span{display:block;font-size:12px;color:var(--mut)}.kv b{font:600 15px var(--mono)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.kv div{border-top:1px solid #6b5528;padding-top:6px}.kv span{display:block;font-size:12px;color:var(--mut)}.kv b{font:600 15px var(--mono)}
 canvas.c{display:block;width:100%}
 .mx{display:grid;gap:2px;font:400 11px var(--mono)}
 .mx .rw{display:grid;grid-template-columns:104px repeat(var(--n),minmax(0,1fr));gap:2px;align-items:center}
 .mx .rw>span{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Inter}
 .mx i{height:11px;border-radius:2px;background:#1b1a1c}.mx i.y{background:var(--up)}.mx i.n{background:#7e302e}.mx i.w{background:#4d3f1b}
 .mx .hd button{background:none;border:0;cursor:pointer;color:var(--mut);font:400 11px var(--mono);height:44px;writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;padding:0}.mx .hd button.s{color:var(--g2);font-weight:600}
-.watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:6px}
 .watch button{text-align:left;background:rgba(0,0,0,.5);border:1px solid #6b5528;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.3}
 .watch button.s{border-color:var(--g2);background:rgba(226,189,99,.16)}
 .watch b{font:600 13px 'Exo 2',sans-serif}.watch u{float:right;text-decoration:none;font:600 11px var(--mono);color:var(--mut)}.watch u.go{color:#04140d;background:var(--up);border-radius:3px;padding:0 4px}
@@ -67,6 +67,7 @@ iframe{display:block;width:100%;height:440px;border:0;border-radius:8px;backgrou
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.role{border:1px solid #6b5528;border-radius:9px;padding:9px 10px;background:rgba(0,0,0,.45);display:grid;gap:4px;align-content:start}.role b{font:600 14px 'Exo 2',sans-serif}.role p{font-size:13px;color:#dcd2b6}.role .btn{justify-self:start;min-height:32px;padding:5px 10px}
 ol{padding-left:20px;display:grid;gap:6px}a{color:var(--g2)}.note{font-size:13px;color:#dcd2b6}
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;background:#2a2210;border:1px solid var(--g2);border-radius:8px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}#msg.on{opacity:1}
+@media(min-width:1000px) and (max-width:1560px){.top{flex-wrap:nowrap;gap:8px;padding:8px 12px}.top .btn{padding:7px 9px;font-size:11px;letter-spacing:.03em;white-space:nowrap}.top .tag{padding:5px 7px;font-size:10.5px;letter-spacing:.03em}.brand small{letter-spacing:.04em;white-space:nowrap}#clock{font-size:19px;white-space:nowrap}}
 @media(max-width:1250px){.r1,.r2,.r3{grid-template-columns:repeat(2,minmax(0,1fr))}.r1>:last-child,.r2>:nth-child(1),.r3>*{grid-column:1/-1}.r2>:nth-child(1){order:-1}.r4{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){main{padding:8px}.r1,.r2,.r3{grid-template-columns:minmax(0,1fr)}.r1>*,.r2>*,.r3>*{grid-column:auto!important}.votes{grid-template-columns:repeat(3,minmax(0,1fr))}.tk{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.roles{grid-template-columns:minmax(0,1fr)}.mx .rw{grid-template-columns:80px repeat(var(--n),minmax(0,1fr))}.btn{min-height:42px}.watch{grid-template-columns:repeat(2,minmax(0,1fr))}iframe{height:380px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tick{overflow-x:auto}}
@@ -106,7 +107,7 @@ ol{padding-left:20px;display:grid;gap:6px}a{color:var(--g2)}.note{font-size:13px
 <section class="p"><h2>Markets <em>tap one to load it everywhere</em></h2><div class="watch" id="watch"></div></section>
 
 <section class="r3">
-<div class="p"><h2>The vote: <span id="voT"></span><em>10 of 12 must say yes. Risk Gate can veto.</em></h2><div class="votes" id="votes"></div><div class="why" id="why">Tap an agent to see why it voted that way.</div>
+<div class="p"><h2><span>The vote: <span id="voT"></span></span><em>10 of 12 must say yes. Risk Gate can veto.</em></h2><div class="votes" id="votes"></div><div class="why" id="why">Tap an agent to see why it voted that way.</div>
 <div class="tk" id="tk"></div><div class="verd" id="verd"></div>
 <div class="acts"><button class="btn" id="buy" type="button">APPROVE PRACTICE TRADE</button><button class="btn gh" id="cpT" type="button">COPY TICKET</button><label><input type="checkbox" id="auto"> Auto practice trades while this page is open</label></div></div>
 <div style="display:grid;gap:12px;align-content:start">
@@ -227,13 +228,13 @@ x.fillStyle='rgba(5,7,13,.78)';x.fillRect(X-40,Y-21,80,42);x.textAlign='center';
 P.forEach(([px,py],i)=>{robot(x,px,py-3,w<420?2.3:3,AG[i][3],r?r.v[i][0]:'w');x.fillStyle='#f7efd9';x.font='500 12px "Exo 2",sans-serif';x.fillText(AG[i][1],Math.min(w-38,Math.max(38,px)),py+26)});
 $('ringT').textContent=a.n+(r&&r.pass?': approved':': not approved')}
 function chart(){const[x,w,h]=cx('ch'),a=cur(),n=Math.max(40,Math.min(110,Math.floor(w/7))),all=a.c;$('chT').textContent=a.n+' '+fp(a.px);$('chI').textContent='1 hour candles, live';if(all.length<20){x.fillStyle='#b9a77d';x.font='14px Inter';x.fillText('Loading candles',12,24);return}
-const v=all.map(c=>c.c),e2=ema(v,20).slice(-n),e5=ema(v,50).slice(-n),c=all.slice(-n),r=V[a.s],p=S.pos.find(q=>q.s===a.s),W=w-66,H=h-62;let lo=Math.min(...c.map(k=>k.l),...e5),hi=Math.max(...c.map(k=>k.h),...e5);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;const y=q=>8+(hi-q)/(hi-lo)*(H-8),s=W/n,mv=Math.max(...c.map(k=>k.v))||1;
+const v=all.map(c=>c.c),e2=ema(v,20).slice(-n),e5=ema(v,50).slice(-n),c=all.slice(-n),r=V[a.s],p=S.pos.find(q=>q.s===a.s),W=w-82,H=h-62;let lo=Math.min(...c.map(k=>k.l),...e5),hi=Math.max(...c.map(k=>k.h),...e5);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;const y=q=>8+(hi-q)/(hi-lo)*(H-8),s=W/n,mv=Math.max(...c.map(k=>k.v))||1;
 x.font='12px "JetBrains Mono",monospace';x.textAlign='left';for(let i=0;i<5;i++){const q=lo+(hi-lo)*i/4;x.strokeStyle='rgba(226,189,99,.13)';x.beginPath();x.moveTo(0,y(q));x.lineTo(W,y(q));x.stroke();x.fillStyle='#b9a77d';x.fillText(fp(q),W+5,y(q)+4)}
 c.forEach((k,i)=>{const u=k.c>=k.o,X=i*s+s/2;x.fillStyle=x.strokeStyle=u?'#4fe3a1':'#ff7a72';x.beginPath();x.moveTo(X,y(k.h));x.lineTo(X,y(k.l));x.stroke();x.fillRect(X-s*.35,Math.min(y(k.o),y(k.c)),s*.7,Math.max(1,Math.abs(y(k.o)-y(k.c))));x.globalAlpha=.55;x.fillRect(X-s*.35,h-18-k.v/mv*34,s*.7,k.v/mv*34);x.globalAlpha=1});
 for(const[e,col] of [[e2,'#5aa8ff'],[e5,'#f5a34a']]){x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();e.forEach((q,i)=>i?x.lineTo(i*s+s/2,y(q)):x.moveTo(s/2,y(q)));x.stroke();x.lineWidth=1}
 x.fillStyle='#b9a77d';x.textAlign='center';for(let i=Math.floor(n*.12);i<n-3;i+=Math.ceil(n/4)){const d=new Date(c[i].t*1e3);x.fillText(d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+d.toLocaleTimeString([],{hour:'numeric'}),Math.max(46,i*s),h-3)}
 const line=(q,col,t)=>{if(q<lo||q>hi)return;x.setLineDash([5,4]);x.strokeStyle=col;x.beginPath();x.moveTo(0,y(q));x.lineTo(W,y(q));x.stroke();x.setLineDash([]);x.fillStyle=col;x.textAlign='left';x.fillText(t,4,y(q)-4)};if(p){line(p.entry,'#ffe3a1','ENTRY');line(p.stop,'#ff7a72','STOP');line(p.tgt,'#4fe3a1','TARGET')}
-x.fillStyle='#e2bd63';x.fillRect(W+1,y(a.px)-9,65,18);x.fillStyle='#1a1305';x.textAlign='left';x.fillText(fp(a.px),W+5,y(a.px)+4);
+x.fillStyle='#e2bd63';x.fillRect(W+1,y(a.px)-9,81,18);x.fillStyle='#1a1305';x.textAlign='left';x.fillText(fp(a.px),W+5,y(a.px)+4);
 if(r&&r.I)$('chK').innerHTML='<span style="color:#5aa8ff">20 hour avg '+fp(r.I.e20)+'</span><span style="color:#f5a34a">50 hour avg '+fp(r.I.e50)+'</span><span>RSI '+r.I.rsi.toFixed(0)+'</span><span class="'+cl(r.I.ch)+'">24h '+pc(r.I.ch)+'</span>'}
 function flow(){const[x,w,h]=cx('flow'),a=cur(),now=Date.now(),B=Array(60).fill(0),Q=Array(60).fill(0);let b=0,s=0;for(const t of a.t){const i=59-Math.floor((now-t.at)/5e3);if(i<0||i>59)continue;if(t.b){B[i]+=t.u;b+=t.u}else{Q[i]+=t.u;s+=t.u}}const m=Math.max(...B,...Q,1),W=w/60,M=h/2-6;x.strokeStyle='rgba(226,189,99,.35)';x.beginPath();x.moveTo(0,M);x.lineTo(w,M);x.stroke();for(let i=0;i<60;i++){x.fillStyle='#4fe3a1';const u=Math.sqrt(B[i]/m)*(M-4),d=Math.sqrt(Q[i]/m)*(M-4);x.fillRect(i*W,M-u,W-1,u);x.fillStyle='#ff7a72';x.fillRect(i*W,M+1,W-1,d)}x.fillStyle='#b9a77d';x.font='12px Inter';x.fillText('5 min ago',0,h-1);x.textAlign='right';x.fillText('now',w,h-1);
 const sh=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+(n/1e3).toFixed(1)+'K';$('fB').textContent='BUY '+sh(b);$('fS').textContent='SELL '+sh(s);const k=b+s?b/(b+s)*100:50;$('cB').style.width=k+'%';$('cBt').textContent=b+s?k.toFixed(1)+'% buy':'';$('cSt').textContent=b+s?(100-k).toFixed(1)+'% sell':'No trades yet';
